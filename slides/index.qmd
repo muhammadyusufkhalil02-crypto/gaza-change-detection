@@ -1,7 +1,7 @@
 ---
 title: "The impact of genocide on land-use in Gaza"
 author: "Huda Abdelnur and Yusuf Khalil"
-subtitle: "MUSA 5500 · University of Pennsylvania"
+institute: "MUSA 5500 · University of Pennsylvania"
 format:
   revealjs:
     theme: [default, custom.scss]
@@ -27,12 +27,11 @@ format:
 
 ## The design
 
-Five PlanetScope images, one per March, 2022 to 2026. One 3 m grid, 365 km².
-
 ::: {.lede}
-**Two of the five are from before October 2023.** Comparing those two with each
-other measures what the method reports when nothing has happened. Every result
-below is quoted against that control, not against zero.
+Five PlanetScope images, one per March, 2022 to 2026, on one 3 m grid over 365 km².
+**Two of the five predate October 2023.** Comparing those two with each other measures
+what the method reports when nothing has happened, and every result below is quoted
+against that control rather than against zero.
 :::
 
 | | |
@@ -50,18 +49,23 @@ below is quoted against that control, not against zero.
 
 ## Farmland collapsed in 2024, and largely recovered by 2026
 
+::: {.lede}
 Share of land whose NDVI fell more than 0.125 below the last pre-war image.
+:::
 
 | Image | All land | Farmland | Reading |
 |---|---|---|---|
 | 28 Mar 2022 | 8.5% | 11.8% | two pre-war years — the control |
 | 30 Mar 2024 | 29.5% | [45.6%]{.up} | almost four times the control |
 | 25 Mar 2025 | 22.4% | [35.0%]{.up} | three times the control |
-| 2 Mar 2026 | 13.1% | 15.3% | back to within a few points of it |
+| 2 Mar 2026 | 13.1% | 15.3% | back to near normal levels |
 
 ::: {.note}
-0.125 is not arbitrary. It is where this dataset reproduces UNOSAT's published
-2024 cropland-damage figure of 45.4%.
+Why 0.125? A pixel's NDVI moves a little every year with rainfall and the planting
+calendar, so a threshold has to sit above that ordinary movement to mean a change in
+land use rather than a change in the weather. 0.125 is the level at which this dataset
+reproduces UNOSAT's independently published 2024 cropland-damage figure of 45.4%,
+so it is calibrated against an outside result rather than chosen to suit ours.
 :::
 
 ##  {background-image="fig/gov.jpg" background-size="contain" background-position="center"}
@@ -70,43 +74,22 @@ Share of land whose NDVI fell more than 0.125 below the last pre-war image.
 ##  {background-image="fig/zoom.jpg" background-size="contain" background-position="center"}
 
 
-## North Gaza, not Khan Yunis, lost the most
-
-UNOSAT publishes damage *sites*, so a governorate with more buildings looks worse.
-330,140 pre-war OpenStreetMap footprints supply the denominator.
-
-| Governorate | Buildings before the war | Destroyed | Share lost | By count | By rate |
-|---|---|---|---|---|---|
-| North Gaza | 54,247 | 26,708 | [49.2%]{.up} | 2nd | **1st** |
-| Rafah | 56,494 | 26,633 | [47.1%]{.up} | 3rd | 2nd |
-| Gaza | 69,519 | 23,911 | 34.4% | 4th | 3rd |
-| Khan Yunis | 93,620 | 31,432 | 33.6% | **1st** | 4th |
-| Deir Al Balah | 56,249 | 5,018 | [8.9%]{.dn} | 5th | 5th |
-| **All Gaza** | **330,129** | **113,702** | **[34.4%]{.up}** | | |
-
-::: {.note}
-98.3% of the 198,308 damage sites fall within 10 m of a mapped building — two
-independent datasets agreeing on where the buildings are.
-:::
-
 ##  {background-image="fig/damage.jpg" background-size="contain" background-position="center"}
 
 
 ##  {background-image="fig/health.jpg" background-size="contain" background-position="center"}
 
 
-## What the method cannot do
+## Limitations
 
 ::: {.lede}
 **NDVI cannot separate recovery from abandonment.** Dense weeds on uncultivated
 land read the same as a productive orchard, so the 2026 greening is ambiguous.
 
-**NDVI is near-blind to building damage.** Rubble and intact concrete both read
-low. Everything about buildings here comes from UNOSAT, not from our imagery.
-
-**One image per year carries the full within-month swing.** Shifting a year's
-observation by two to three weeks moves the farmland mean by as much as 0.11.
-Multi-date composites would fix this.
+**NDVI measures vegetation, and nothing else.** Rubble and intact concrete both
+read low, so the index is blind to what happened to buildings. Everything here
+about the built environment comes from UN data — UNOSAT's damage assessment —
+brought in to cover what our own imagery cannot see.
 
 **Only pixels valid on all five dates are used.** That keeps the ground
 comparable across years and costs coverage in any single pair.
@@ -122,7 +105,3 @@ comparable across years and costs coverage in any single pair.
 | HOT OpenStreetMap | Gaza buildings baseline before 7 Oct 2023 |
 | OCHA oPt | Health facility locations |
 | geoBoundaries | Governorate boundaries, gbOpen PSE ADM2 |
-
-::: {.lab style="margin-top:1.2em"}
-Notebook and figures: gaza_change_detection.ipynb
-:::

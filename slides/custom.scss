@@ -45,32 +45,30 @@ $gain: #1f62ad;
 }
 .reveal .quarto-title-block h1.title { border-bottom: 0; }
 
-// Cover: the image runs at full strength, so the title carries its own ground.
-.reveal .quarto-title-block { text-align: left; padding-top: 6vh; }
+// Cover: image at full strength, so every line of the title block carries its
+// own ground. Sized up — this is read from the back of a room.
+.reveal .quarto-title-block { text-align: left; padding-top: 5vh; }
 .reveal .quarto-title-block h1.title,
+.reveal .quarto-title-block .quarto-title-author-name,
+.reveal .quarto-title-block .quarto-title-affiliation,
 .reveal .quarto-title-block p.subtitle {
   background: $body-bg;
   display: table;
   padding: 0.14em 0.4em;
-  margin: 0 0 0.3em;
-  line-height: 1.25;
+  margin: 0 0 0.26em;
+  line-height: 1.22;
 }
-.reveal .quarto-title-block p.subtitle {
-  font-size: 0.58em; color: $mid; font-weight: 400;
-}
-// Quarto wraps authors in their own block; give it the same ground as the title
+.reveal .quarto-title-block h1.title { font-size: 2.05em; letter-spacing: -0.02em; }
 .reveal .quarto-title-block .quarto-title-authors {
-  display: table; margin: 0 0 0.3em; padding: 0;
-  justify-content: flex-start; text-align: left;
+  display: block; padding: 0; margin: 0; text-align: left;
 }
 .reveal .quarto-title-block .quarto-title-author-name {
-  background: $body-bg;
-  display: table;
-  padding: 0.14em 0.4em;
-  font-size: 0.56em;
-  line-height: 1.25;
-  color: $body-color;
+  font-size: 0.92em; font-weight: 600; color: $body-color;
 }
+.reveal .quarto-title-block .quarto-title-affiliation {
+  font-size: 0.68em; color: $mid; font-weight: 400;
+}
+.reveal .quarto-title-block p.subtitle { font-size: 0.68em; color: $mid; font-weight: 400; }
 
 .reveal p { margin: 0 0 0.6em; }
 .reveal .lede { color: $mid; font-size: 0.84em; max-width: 36em; }

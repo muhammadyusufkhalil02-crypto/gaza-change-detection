@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-eee745399edf0d48df8f85930535f1e0.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-ee69610f4e677d62ea01bbcef4cade61.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -130,22 +130,23 @@
 
 <section data-background-image="fig/cover.jpg" data-background-opacity="1" data-background-position="center" data-background-size="cover" class="quarto-title-block">
   <h1 class="title">The impact of genocide on land-use in Gaza</h1>
-  <p class="subtitle">MUSA 5500 · University of Pennsylvania</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
 Huda Abdelnur and Yusuf Khalil 
 </div>
-</div>
+        <p class="quarto-title-affiliation">
+            MUSA 5500 · University of Pennsylvania
+          </p>
+    </div>
 </div>
 
 </section>
 <section class="slide level2">
 <h2>The design</h2>
-<p>Five PlanetScope images, one per March, 2022 to 2026. One 3 m grid, 365 km².</p>
 <div class="lede">
-<p><strong>Two of the five are from before October 2023.</strong> Comparing those two with each other measures what the method reports when nothing has happened. Every result below is quoted against that control, not against zero.</p>
+<p>Five PlanetScope images, one per March, 2022 to 2026, on one 3 m grid over 365 km². <strong>Two of the five predate October 2023.</strong> Comparing those two with each other measures what the method reports when nothing has happened, and every result below is quoted against that control rather than against zero.</p>
 </div>
 <table class="caption-top">
 <tbody>
@@ -184,7 +185,9 @@ Huda Abdelnur and Yusuf Khalil
 </section>
 <section class="slide level2">
 <h2>Farmland collapsed in 2024, and largely recovered by 2026</h2>
+<div class="lede">
 <p>Share of land whose NDVI fell more than 0.125 below the last pre-war image.</p>
+</div>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -217,12 +220,12 @@ Huda Abdelnur and Yusuf Khalil
 <td>2 Mar 2026</td>
 <td>13.1%</td>
 <td>15.3%</td>
-<td>back to within a few points of it</td>
+<td>back to near normal levels</td>
 </tr>
 </tbody>
 </table>
 <div class="note">
-<p>0.125 is not arbitrary. It is where this dataset reproduces UNOSAT’s published 2024 cropland-damage figure of 45.4%.</p>
+<p>Why 0.125? A pixel’s NDVI moves a little every year with rainfall and the planting calendar, so a threshold has to sit above that ordinary movement to mean a change in land use rather than a change in the weather. 0.125 is the level at which this dataset reproduces UNOSAT’s independently published 2024 cropland-damage figure of 45.4%, so it is calibrated against an outside result rather than chosen to suit ours.</p>
 </div>
 </section>
 <section class="slide level2" data-background-image="fig/gov.jpg" data-background-size="contain" data-background-position="center">
@@ -231,83 +234,6 @@ Huda Abdelnur and Yusuf Khalil
 <section class="slide level2" data-background-image="fig/zoom.jpg" data-background-size="contain" data-background-position="center">
 <h2></h2>
 </section>
-<section class="slide level2">
-<h2>North Gaza, not Khan Yunis, lost the most</h2>
-<p>UNOSAT publishes damage <em>sites</em>, so a governorate with more buildings looks worse. 330,140 pre-war OpenStreetMap footprints supply the denominator.</p>
-<table class="caption-top" style="width:100%;">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 16%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Governorate</th>
-<th>Buildings before the war</th>
-<th>Destroyed</th>
-<th>Share lost</th>
-<th>By count</th>
-<th>By rate</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>North Gaza</td>
-<td>54,247</td>
-<td>26,708</td>
-<td><span class="up">49.2%</span></td>
-<td>2nd</td>
-<td><strong>1st</strong></td>
-</tr>
-<tr class="even">
-<td>Rafah</td>
-<td>56,494</td>
-<td>26,633</td>
-<td><span class="up">47.1%</span></td>
-<td>3rd</td>
-<td>2nd</td>
-</tr>
-<tr class="odd">
-<td>Gaza</td>
-<td>69,519</td>
-<td>23,911</td>
-<td>34.4%</td>
-<td>4th</td>
-<td>3rd</td>
-</tr>
-<tr class="even">
-<td>Khan Yunis</td>
-<td>93,620</td>
-<td>31,432</td>
-<td>33.6%</td>
-<td><strong>1st</strong></td>
-<td>4th</td>
-</tr>
-<tr class="odd">
-<td>Deir Al Balah</td>
-<td>56,249</td>
-<td>5,018</td>
-<td><span class="dn">8.9%</span></td>
-<td>5th</td>
-<td>5th</td>
-</tr>
-<tr class="even">
-<td><strong>All Gaza</strong></td>
-<td><strong>330,129</strong></td>
-<td><strong>113,702</strong></td>
-<td><strong><span class="up">34.4%</span></strong></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<div class="note">
-<p>98.3% of the 198,308 damage sites fall within 10 m of a mapped building — two independent datasets agreeing on where the buildings are.</p>
-</div>
-</section>
 <section class="slide level2" data-background-image="fig/damage.jpg" data-background-size="contain" data-background-position="center">
 <h2></h2>
 </section>
@@ -315,11 +241,10 @@ Huda Abdelnur and Yusuf Khalil
 <h2></h2>
 </section>
 <section class="slide level2">
-<h2>What the method cannot do</h2>
+<h2>Limitations</h2>
 <div class="lede">
 <p><strong>NDVI cannot separate recovery from abandonment.</strong> Dense weeds on uncultivated land read the same as a productive orchard, so the 2026 greening is ambiguous.</p>
-<p><strong>NDVI is near-blind to building damage.</strong> Rubble and intact concrete both read low. Everything about buildings here comes from UNOSAT, not from our imagery.</p>
-<p><strong>One image per year carries the full within-month swing.</strong> Shifting a year’s observation by two to three weeks moves the farmland mean by as much as 0.11. Multi-date composites would fix this.</p>
+<p><strong>NDVI measures vegetation, and nothing else.</strong> Rubble and intact concrete both read low, so the index is blind to what happened to buildings. Everything here about the built environment comes from UN data — UNOSAT’s damage assessment — brought in to cover what our own imagery cannot see.</p>
 <p><strong>Only pixels valid on all five dates are used.</strong> That keeps the ground comparable across years and costs coverage in any single pair.</p>
 </div>
 </section>
@@ -353,9 +278,6 @@ Huda Abdelnur and Yusuf Khalil
 </tr>
 </tbody>
 </table>
-<div class="lab" style="margin-top:1.2em">
-<p>Notebook and figures: gaza_change_detection.ipynb</p>
-</div>
 
 </section>
     </div>
