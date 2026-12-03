@@ -47,7 +47,7 @@ against that control rather than against zero.
 
 ##  {background-image="fig/farmland.jpg" background-size="contain" background-position="center"}
 
-## Farmland collapsed in 2024, and largely recovered by 2026
+## Farmland collapsed in 2024
 
 ::: {.lede}
 Share of land whose NDVI fell more than 0.125 below the last pre-war image.
