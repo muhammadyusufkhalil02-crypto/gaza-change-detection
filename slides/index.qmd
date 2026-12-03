@@ -25,7 +25,7 @@ format:
     link-external-newwindow: true
 ---
 
-## The design
+## Data collection
 
 ::: {.lede}
 Five PlanetScope images, one per March, 2022 to 2026, on one 3 m grid over 365 km².
