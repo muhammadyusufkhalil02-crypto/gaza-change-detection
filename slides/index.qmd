@@ -1,5 +1,5 @@
 ---
-title: "Measuring the war in Gaza from 3 m imagery"
+title: "The impact of genocide on land-use in Gaza"
 subtitle: "MUSA 5500 · University of Pennsylvania"
 format:
   revealjs:

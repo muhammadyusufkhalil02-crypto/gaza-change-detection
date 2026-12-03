@@ -1,4 +1,4 @@
-# Measuring the war in Gaza from 3 m satellite imagery
+# The impact of genocide on land-use in Gaza
 
 MUSA 5500 final project. Five PlanetScope images, one per March from 2022 to 2026,
 on a single 3 m grid over the 365 km² Gaza Strip. Two of the five predate October
