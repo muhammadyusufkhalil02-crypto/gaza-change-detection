@@ -42,24 +42,23 @@ below is quoted against that control, not against zero.
 | Control | 28 March 2022 |
 | Archive ends | 8 March 2026 (regional restriction) |
 
+##  {background-image="fig/ndvi.jpg" background-size="contain" background-position="center"}
+
 ## Farmland collapsed in 2024, and largely recovered by 2026
 
 Share of land whose NDVI fell more than 0.125 below the last pre-war image.
 
-| Image | All land | Farmland | |
+| Image | All land | Farmland | Reading |
 |---|---|---|---|
-| 28 Mar 2022 | 8.5% | 11.8% | two pre-war years — the floor |
-| 30 Mar 2024 | 29.5% | [45.6%]{.up} | four times the floor |
-| 25 Mar 2025 | 22.4% | [35.0%]{.up} | |
-| 2 Mar 2026 | 13.1% | 15.3% | back near the floor |
+| 28 Mar 2022 | 8.5% | 11.8% | two pre-war years — the control |
+| 30 Mar 2024 | 29.5% | [45.6%]{.up} | almost four times the control |
+| 25 Mar 2025 | 22.4% | [35.0%]{.up} | three times the control |
+| 2 Mar 2026 | 13.1% | 15.3% | back to within a few points of it |
 
 ::: {.note}
 0.125 is not arbitrary. It is where this dataset reproduces UNOSAT's published
 2024 cropland-damage figure of 45.4%.
 :::
-
-##  {background-image="fig/ndvi.jpg" background-size="contain" background-position="center"}
-
 
 ##  {background-image="fig/gov.jpg" background-size="contain" background-position="center"}
 
