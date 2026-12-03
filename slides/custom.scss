@@ -27,22 +27,30 @@ $gain: #1f62ad;
 .reveal { letter-spacing: -0.005em; }
 .reveal section { text-align: left; }
 .reveal h1, .reveal h2, .reveal h3 { text-align: left; text-wrap: balance; }
-.reveal h2 { letter-spacing: -0.015em; }
 
-// A thin rule under the slide title instead of a coloured band.
-.reveal .slide h2 {
-  padding-bottom: 0.3em;
+// Every content slide opens at the same place, at the same size. Quarto's
+// .smaller was shrinking the title too, which is why they did not line up.
+.reveal .slides section > h2 {
+  font-size: 1.18em;
+  line-height: 1.2;
+  margin: 0 0 0.7em;
+  padding-bottom: 0.32em;
   border-bottom: 1px solid $rule;
-  margin-bottom: 0.65em;
+  letter-spacing: -0.015em;
+}
+// A figure slide carries an empty h2 only to hold the background. Left alone it
+// painted that border across the top of the image — the stray line.
+.reveal .slides section > h2:empty {
+  display: none;
 }
 .reveal .quarto-title-block h1.title { border-bottom: 0; }
 
-// Cover runs at full strength, so the title carries its own ground, line by line.
-.reveal .quarto-title-block { text-align: left; }
+// Cover: the image runs at full strength, so the title carries its own ground.
+.reveal .quarto-title-block { text-align: left; padding-top: 6vh; }
 .reveal .quarto-title-block h1.title,
 .reveal .quarto-title-block p.subtitle {
   background: $body-bg;
-  display: table;          // shrink-wraps to the text, still stacks as a block
+  display: table;
   padding: 0.14em 0.4em;
   margin: 0 0 0.3em;
   line-height: 1.25;
@@ -50,26 +58,43 @@ $gain: #1f62ad;
 .reveal .quarto-title-block p.subtitle {
   font-size: 0.58em; color: $mid; font-weight: 400;
 }
-.reveal .quarto-title-block { padding-top: 6vh; }
 
-.reveal p { margin: 0 0 0.55em; }
-.reveal .lede { color: $mid; font-size: 0.78em; max-width: 30em; }
+.reveal p { margin: 0 0 0.6em; }
+.reveal .lede { color: $mid; font-size: 0.84em; max-width: 36em; }
 .reveal .lab {
   font-family: $font-family-monospace; font-size: 0.46em; letter-spacing: 0.11em;
   text-transform: uppercase; color: $dim; margin-bottom: 0.4em;
 }
 
-// Tables read as results, not as decoration.
-.reveal table { font-size: 0.62em; border-collapse: collapse; margin: 0.4em 0; width: auto; }
-.reveal table th, .reveal table td {
-  border: 0; border-bottom: 1px solid $rule; padding: 0.34em 1.1em 0.34em 0;
-  text-align: left; vertical-align: baseline;
+// One table style, full width, on every slide.
+.reveal table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.7em 0 0;
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
 }
-.reveal table th {
-  font-weight: 500; font-size: 0.78em; letter-spacing: 0.06em;
-  text-transform: uppercase; color: $dim;
+.reveal table th,
+.reveal table td {
+  border: 0;
+  border-bottom: 1px solid $rule;
+  padding: 0.72em 1.2em 0.72em 0;
+  text-align: left;
+  vertical-align: baseline;
 }
-.reveal table td:not(:first-child) { font-family: $font-family-monospace; font-variant-numeric: tabular-nums; }
+.reveal table thead th {
+  font-weight: 500;
+  font-size: 0.8em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $dim;
+}
+// A two-column table is a key/value list: hold the key column narrow so the
+// values line up instead of drifting to the middle of the slide.
+.reveal table tr > td:first-child,
+.reveal table tr > th:first-child { width: 22%; }
+.reveal table tr > td:first-child { color: $mid; }
+.reveal table tbody tr:last-child td { border-bottom: 0; }
 .reveal .up { color: $loss; }
 .reveal .dn { color: $gain; }
 .reveal .ctl td { color: $dim; }
@@ -80,8 +105,10 @@ $gain: #1f62ad;
 .reveal .plain img { border: 0; background: none; }
 
 .reveal .note {
-  font-size: 0.62em; color: $mid; border-left: 2px solid $rule;
-  padding-left: 0.8em; margin-top: 0.7em;
+  font-size: 0.68em; color: $mid; border-left: 2px solid $rule;
+  padding-left: 0.85em; margin-top: 0.9em;
 }
-.reveal .footer, .reveal .slide-number { font-family: $font-family-monospace; font-size: 0.5em; color: $dim; }
+.reveal .footer, .reveal .slide-number {
+  font-family: $font-family-monospace; font-size: 0.5em; color: $dim;
+}
 .reveal .columns { gap: 1.4em; }

@@ -24,7 +24,7 @@ format:
     link-external-newwindow: true
 ---
 
-## The design {.smaller}
+## The design
 
 Five PlanetScope images, one per March, 2022 to 2026. One 3 m grid, 365 km².
 
@@ -91,7 +91,7 @@ independent datasets agreeing on where the buildings are.
 ##  {background-image="fig/health.jpg" background-size="contain" background-position="center"}
 
 
-## What the method cannot do {.smaller}
+## What the method cannot do
 
 ::: {.lede}
 **NDVI cannot separate recovery from abandonment.** Dense weeds on uncultivated
@@ -108,7 +108,7 @@ Multi-date composites would fix this.
 comparable across years and costs coverage in any single pair.
 :::
 
-## Sources {.smaller}
+## Sources
 
 | | |
 |---|---|
