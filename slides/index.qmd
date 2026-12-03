@@ -1,5 +1,6 @@
 ---
 title: "The impact of genocide on land-use in Gaza"
+author: "Huda Abdelnur and Yusuf Khalil"
 subtitle: "MUSA 5500 · University of Pennsylvania"
 format:
   revealjs:
@@ -37,12 +38,15 @@ below is quoted against that control, not against zero.
 | | |
 |---|---|
 | Sensor | PlanetScope PSB.SD, 8-band, 3 m |
-| Scenes | 71 across nine dates |
+| Images | Five, one per March: 2022, 2023, 2024, 2025, 2026 |
+| Scenes | 42, mosaicked into those five |
 | Baseline | 18 March 2023, the last pre-war image |
 | Control | 28 March 2022 |
 | Archive ends | 8 March 2026 (regional restriction) |
 
 ##  {background-image="fig/ndvi.jpg" background-size="contain" background-position="center"}
+
+##  {background-image="fig/farmland.jpg" background-size="contain" background-position="center"}
 
 ## Farmland collapsed in 2024, and largely recovered by 2026
 
@@ -71,13 +75,14 @@ Share of land whose NDVI fell more than 0.125 below the last pre-war image.
 UNOSAT publishes damage *sites*, so a governorate with more buildings looks worse.
 330,140 pre-war OpenStreetMap footprints supply the denominator.
 
-| Governorate | Buildings | Destroyed | By count | By rate |
-|---|---|---|---|---|
-| North Gaza | 54,247 | [49.2%]{.up} | 2nd | **1st** |
-| Rafah | 56,494 | [47.1%]{.up} | 3rd | 2nd |
-| Gaza | 69,519 | 34.4% | 4th | 3rd |
-| Khan Yunis | 93,620 | 33.6% | **1st** | 4th |
-| Deir Al Balah | 56,249 | [8.9%]{.dn} | 5th | 5th |
+| Governorate | Buildings before the war | Destroyed | Share lost | By count | By rate |
+|---|---|---|---|---|---|
+| North Gaza | 54,247 | 26,708 | [49.2%]{.up} | 2nd | **1st** |
+| Rafah | 56,494 | 26,633 | [47.1%]{.up} | 3rd | 2nd |
+| Gaza | 69,519 | 23,911 | 34.4% | 4th | 3rd |
+| Khan Yunis | 93,620 | 31,432 | 33.6% | **1st** | 4th |
+| Deir Al Balah | 56,249 | 5,018 | [8.9%]{.dn} | 5th | 5th |
+| **All Gaza** | **330,129** | **113,702** | **[34.4%]{.up}** | | |
 
 ::: {.note}
 98.3% of the 198,308 damage sites fall within 10 m of a mapped building — two

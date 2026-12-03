@@ -58,6 +58,19 @@ $gain: #1f62ad;
 .reveal .quarto-title-block p.subtitle {
   font-size: 0.58em; color: $mid; font-weight: 400;
 }
+// Quarto wraps authors in their own block; give it the same ground as the title
+.reveal .quarto-title-block .quarto-title-authors {
+  display: table; margin: 0 0 0.3em; padding: 0;
+  justify-content: flex-start; text-align: left;
+}
+.reveal .quarto-title-block .quarto-title-author-name {
+  background: $body-bg;
+  display: table;
+  padding: 0.14em 0.4em;
+  font-size: 0.56em;
+  line-height: 1.25;
+  color: $body-color;
+}
 
 .reveal p { margin: 0 0 0.6em; }
 .reveal .lede { color: $mid; font-size: 0.84em; max-width: 36em; }
