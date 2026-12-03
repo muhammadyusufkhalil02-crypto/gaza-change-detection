@@ -1,0 +1,21 @@
+name: gaza
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - jupyterlab
+  - numpy
+  - pandas
+  - geopandas
+  - rasterio
+  - rasterstats
+  - xarray
+  - shapely
+  - pyproj
+  - scikit-learn
+  - matplotlib
+  - folium
+  - mapclassify
+  - contextily
+  - requests
+  - tqdm
+  - pip

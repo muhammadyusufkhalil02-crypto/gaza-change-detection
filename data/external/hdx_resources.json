@@ -1,0 +1,45 @@
+{
+ "unosat-gaza-strip-comprehensive-damage-assessment-11-october-2025": [
+  {
+   "name": "OCHA-CBPF-OPT-031_UNOSAT_Gaza_Strip_CDA_11October2025_GDB.zip",
+   "fmt": "Geodatabase",
+   "url": "https://unosat.org/static/unosat_filesystem/4213/OCHA-CBPF-OPT-031_UNOSAT_Gaza_Strip_CDA_11October2025_GDB.zip"
+  }
+ ],
+ "unosat-gaza-strip-road-network-comprehensive-damage-assessment-july-2025": [
+  {
+   "name": "CE20231007PSE_UNOSAT_GazaStrip_RoadCDA_20250708_GDB_v1.gdb.zip",
+   "fmt": "Geodatabase",
+   "url": "https://unosat.org/static/unosat_filesystem/4201/CE20231007PSE_UNOSAT_GazaStrip_RoadCDA_20250708_GDB_v1.gdb.zip"
+  }
+ ],
+ "unosat-gaza-strip-agricultural-damage-assessment-april-2024": [
+  {
+   "name": "FAO-PAL_UNOSAT_GazaStrip_Agriculture_DA_GDB_April2024.zip",
+   "fmt": "Geodatabase",
+   "url": "https://unosat.org/static/unosat_filesystem/3831/FAO-PAL_UNOSAT_GazaStrip_Agriculture_DA_GDB_April2024.zip"
+  }
+ ],
+ "cod-ab-pse": [
+  {
+   "name": "pse_admin_boundaries.gdb.zip",
+   "fmt": "Geodatabase",
+   "url": "https://data.humdata.org/dataset/2caf8373-816f-458c-9913-71bddb9cab7c/resource/c607b125-4527-4929-a77a-6f4123417975/download/pse_admin_boundaries.gdb.zip"
+  },
+  {
+   "name": "pse_admin_boundaries.shp.zip",
+   "fmt": "SHP",
+   "url": "https://data.humdata.org/dataset/2caf8373-816f-458c-9913-71bddb9cab7c/resource/ebf1cc7b-45e0-43bb-bec5-2464cd2d26fc/download/pse_admin_boundaries.shp.zip"
+  },
+  {
+   "name": "pse_admin_boundaries.geojson.zip",
+   "fmt": "GeoJSON",
+   "url": "https://data.humdata.org/dataset/2caf8373-816f-458c-9913-71bddb9cab7c/resource/ca372385-4c79-4378-abf1-cb506fb98023/download/pse_admin_boundaries.geojson.zip"
+  },
+  {
+   "name": "pse_admin_boundaries.xlsx",
+   "fmt": "XLSX",
+   "url": "https://data.humdata.org/dataset/2caf8373-816f-458c-9913-71bddb9cab7c/resource/8734a2c3-793d-43ec-ae5a-66d6bfee96b1/download/pse_admin_boundaries.xlsx"
+  }
+ ]
+}

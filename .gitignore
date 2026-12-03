@@ -1,0 +1,21 @@
+# raw imagery and credentials never go in the repo
+data/raw/
+data/processed/*.tif
+*.tif
+*.zip
+.env
+.envrc
+*api_key*
+*API_KEY*
+.planet.json
+# notebook noise
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+# large derived viewers
+outputs/maps/
+data/external/*.parquet
+*.npz
+*.gpkg
+*.pkl
+data/external/unosat/

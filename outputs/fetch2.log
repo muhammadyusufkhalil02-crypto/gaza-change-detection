@@ -1,0 +1,143 @@
+[     0s] gaza_2022-03-28_8bsr: DONE
+[     0s] gaza_2023-03-18_8bsr: DONE
+[     1s] gaza_2024-03-30_8bsr: DONE
+[     1s] gaza_2025-03-25_8bsr: DONE
+[     1s] gaza_2026-03-02_8bsr: DONE
+[     1s] gaza_2022-03-09_8bsr: running
+[     1s] gaza_2023-03-04_8bsr: running
+[     1s] gaza_2024-03-06_8bsr: running
+[     2s] gaza_2025-03-08_8bsr: running
+[    62s] gaza_2022-03-09_8bsr: running
+[    62s] gaza_2023-03-04_8bsr: running
+[    62s] gaza_2024-03-06_8bsr: running
+[    62s] gaza_2025-03-08_8bsr: running
+[   122s] gaza_2022-03-09_8bsr: running
+[   123s] gaza_2023-03-04_8bsr: running
+[   123s] gaza_2024-03-06_8bsr: running
+[   123s] gaza_2025-03-08_8bsr: running
+[   183s] gaza_2022-03-09_8bsr: running
+[   183s] gaza_2023-03-04_8bsr: running
+[   184s] gaza_2024-03-06_8bsr: running
+[   184s] gaza_2025-03-08_8bsr: running
+[   244s] gaza_2022-03-09_8bsr: running
+[   244s] gaza_2023-03-04_8bsr: running
+[   244s] gaza_2024-03-06_8bsr: running
+[   244s] gaza_2025-03-08_8bsr: running
+[   305s] gaza_2022-03-09_8bsr: running
+[   305s] gaza_2023-03-04_8bsr: running
+[   305s] gaza_2024-03-06_8bsr: running
+[   305s] gaza_2025-03-08_8bsr: running
+[   365s] gaza_2022-03-09_8bsr: running
+[   366s] gaza_2023-03-04_8bsr: running
+[   366s] gaza_2024-03-06_8bsr: running
+[   366s] gaza_2025-03-08_8bsr: running
+[   426s] gaza_2022-03-09_8bsr: running
+[   426s] gaza_2023-03-04_8bsr: running
+[   427s] gaza_2024-03-06_8bsr: running
+[   427s] gaza_2025-03-08_8bsr: running
+[   487s] gaza_2022-03-09_8bsr: running
+[   487s] gaza_2023-03-04_8bsr: running
+[   487s] gaza_2024-03-06_8bsr: running
+[   487s] gaza_2025-03-08_8bsr: running
+[   548s] gaza_2022-03-09_8bsr: running
+[   548s] gaza_2023-03-04_8bsr: running
+[   548s] gaza_2024-03-06_8bsr: running
+[   548s] gaza_2025-03-08_8bsr: running
+[   608s] gaza_2022-03-09_8bsr: running
+[   608s] gaza_2023-03-04_8bsr: running
+[   608s] gaza_2024-03-06_8bsr: running
+[   609s] gaza_2025-03-08_8bsr: running
+[   669s] gaza_2022-03-09_8bsr: running
+[   669s] gaza_2023-03-04_8bsr: running
+[   669s] gaza_2024-03-06_8bsr: running
+[   669s] gaza_2025-03-08_8bsr: running
+[   730s] gaza_2022-03-09_8bsr: running
+[   730s] gaza_2023-03-04_8bsr: running
+[   730s] gaza_2024-03-06_8bsr: running
+[   730s] gaza_2025-03-08_8bsr: running
+[   790s] gaza_2022-03-09_8bsr: running
+[   791s] gaza_2023-03-04_8bsr: running
+[   791s] gaza_2024-03-06_8bsr: running
+[   791s] gaza_2025-03-08_8bsr: running
+[   851s] gaza_2022-03-09_8bsr: running
+[   851s] gaza_2023-03-04_8bsr: running
+[   852s] gaza_2024-03-06_8bsr: running
+[   852s] gaza_2025-03-08_8bsr: running
+[   912s] gaza_2022-03-09_8bsr: running
+[   912s] gaza_2023-03-04_8bsr: running
+[   912s] gaza_2024-03-06_8bsr: running
+[   913s] gaza_2025-03-08_8bsr: running
+[   973s] gaza_2022-03-09_8bsr: running
+[   973s] gaza_2023-03-04_8bsr: running
+[   973s] gaza_2024-03-06_8bsr: running
+[   974s] gaza_2025-03-08_8bsr: running
+[  1034s] gaza_2022-03-09_8bsr: running
+[  1034s] gaza_2023-03-04_8bsr: running
+[  1034s] gaza_2024-03-06_8bsr: running
+[  1034s] gaza_2025-03-08_8bsr: running
+[  1094s] gaza_2022-03-09_8bsr: running
+[  1094s] gaza_2023-03-04_8bsr: running
+[  1095s] gaza_2024-03-06_8bsr: running
+[  1095s] gaza_2025-03-08_8bsr: running
+[  1155s] gaza_2022-03-09_8bsr: running
+[  1155s] gaza_2023-03-04_8bsr: running
+[  1155s] gaza_2024-03-06_8bsr: running
+[  1155s] gaza_2025-03-08_8bsr: running
+[  1216s] gaza_2022-03-09_8bsr: running
+[  1216s] gaza_2023-03-04_8bsr: running
+[  1216s] gaza_2024-03-06_8bsr: running
+[  1216s] gaza_2025-03-08_8bsr: running
+[  1396s] gaza_2022-03-09_8bsr: running
+Traceback (most recent call last):
+  File "/opt/anaconda3/envs/rs/lib/python3.12/site-packages/urllib3/response.py", line 905, in _error_catcher
+    yield
+  File "/opt/anaconda3/envs/rs/lib/python3.12/site-packages/urllib3/response.py", line 1022, in _raw_read
+    data = self._fp_read(amt, read1=read1) if not fp_closed else b""
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/rs/lib/python3.12/site-packages/urllib3/response.py", line 1005, in _fp_read
+    return self._fp.read(amt) if amt is not None else self._fp.read()
+           ^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/rs/lib/python3.12/http/client.py", line 479, in read
+    s = self.fp.read(amt)
+        ^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/rs/lib/python3.12/socket.py", line 720, in readinto
+    return self._sock.recv_into(b)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/rs/lib/python3.12/ssl.py", line 1251, in recv_into
+    return self.read(nbytes, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/rs/lib/python3.12/ssl.py", line 1103, in read
+    return self._sslobj.read(len, buffer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/anaconda3/envs/rs/lib/python3.12/site-packages/requests/models.py", line 937, in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+  File "/opt/anaconda3/envs/rs/lib/python3.12/site-packages/urllib3/response.py", line 1267, in stream
+    data = self.read(amt=amt, decode_content=decode_content)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/rs/lib/python3.12/site-packages/urllib3/response.py", line 1110, in read
+    data = self._raw_read(amt)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/rs/lib/python3.12/site-packages/urllib3/response.py", line 1021, in _raw_read
+    with self._error_catcher():
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/rs/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/opt/anaconda3/envs/rs/lib/python3.12/site-packages/urllib3/response.py", line 910, in _error_catcher
+    raise ReadTimeoutError(self._pool, None, "Read timed out.") from e  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='link.planet.com', port=443): Read timed out.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/muhammadkhalil/Documents/Upenn /FALL 2026/MUSA 5500/gaza-change-detection/scripts/fetch_orders.py", line 38, in <module>
+    for chunk in resp.iter_content(1 << 20):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/rs/lib/python3.12/site-packages/requests/models.py", line 943, in generate
+    raise ConnectionError(e)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='link.planet.com', port=443): Read timed out.

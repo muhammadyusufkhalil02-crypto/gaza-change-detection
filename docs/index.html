@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaza, Measured From Orbit</title>
+<meta name="description" content="Measuring war damage in Gaza from 3 m PlanetScope imagery, against a pre-war control.">
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:14px system-ui,sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: single measured column, figures breaking wider than the text. */
+:root{
+  --bg:#fbfbfa; --panel:#f2f2ef; --fg:#15150f; --mid:#4a4a43; --dim:#86867c;
+  --rule:#d9d9d2; --loss:#b9302f; --gain:#1f62ad;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f0f0e; --panel:#1a1a18; --fg:#f0efe9; --mid:#b4b3aa; --dim:#7e7d75;
+  --rule:#2e2e2a; --loss:#e8615f; --gain:#6aa5e8; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f0f0e; --panel:#1a1a18; --fg:#f0efe9; --mid:#b4b3aa; --dim:#7e7d75;
+  --rule:#2e2e2a; --loss:#e8615f; --gain:#6aa5e8; color-scheme:dark;}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);
+  font-size:16px;line-height:1.55;margin:0;padding-block:0 72px;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Cover: one picture of the same ground, before and during. */
+.cover{width:100%;border-bottom:1px solid var(--rule);background:var(--panel)}
+.cover button{display:block;width:100%;padding:0;border:0;background:none;
+  cursor:zoom-in;line-height:0;position:relative}
+.cover img{width:100%;height:clamp(190px,30vw,340px);object-fit:cover;
+  object-position:center;display:block}
+.cover .tag{position:absolute;bottom:10px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.09em;color:#fff;background:rgba(0,0,0,.55);padding:3px 8px}
+.cover .tag.l{left:max(16px,env(safe-area-inset-left,0px))}
+.cover .tag.r{left:calc(50% + 10px)}
+.covercap{max-width:1180px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));
+  font-size:13px;color:var(--mid)}
+.col{max-width:660px}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:600;letter-spacing:-.012em}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.1}
+h2{font-size:clamp(19px,2.2vw,23px);line-height:1.25}
+h3{font-size:15px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.lab{font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--dim)}
+
+header{padding-block:56px 36px;border-bottom:1px solid var(--rule)}
+header .col{display:flex;flex-direction:column;gap:18px}
+.sub{font-size:17px;color:var(--mid)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 26px;padding-top:4px}
+.meta div{display:flex;gap:8px;align-items:baseline}
+.meta span:last-child{font-family:var(--mono);font-size:12px;color:var(--fg)}
+
+/* Findings read as a results table, not as dashboard tiles. */
+.results{width:100%;border-collapse:collapse;margin-top:26px;
+  font-variant-numeric:tabular-nums}
+.results caption{text-align:left;padding-bottom:10px}
+.results th,.results td{text-align:left;padding:9px 16px 9px 0;
+  border-bottom:1px solid var(--rule);vertical-align:baseline}
+.results thead th{font-weight:500;font-size:12px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--dim);border-bottom-width:1px}
+.results td.n{font-family:var(--mono);font-size:15px;white-space:nowrap}
+.results tr.ctl td{color:var(--dim)}
+.results td.n.up{color:var(--loss)}
+.results td.n.dn{color:var(--gain)}
+.results tr:last-child td{border-bottom:0}
+
+section{padding-block:52px;border-bottom:1px solid var(--rule)}
+.head{display:flex;flex-direction:column;gap:12px;max-width:660px}
+
+figure{margin:30px 0 0}
+.shot{display:block;width:100%;border:1px solid var(--rule);background:var(--panel);
+  cursor:zoom-in;padding:0;line-height:0}
+.shot img{width:100%;height:auto;display:block}
+figcaption{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;
+  padding-top:10px;font-size:13.5px;color:var(--mid);max-width:860px}
+figcaption b{font-weight:500;color:var(--fg)}
+.zoomhint{font-family:var(--mono);font-size:11px;color:var(--dim);white-space:nowrap}
+
+.note{margin-top:26px;padding-left:16px;border-left:2px solid var(--rule);
+  font-size:14px;color:var(--mid);max-width:660px}
+
+dl.src{margin:22px 0 0;display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);
+  gap:0;font-size:14px;max-width:860px}
+dl.src dt{padding:9px 18px 9px 0;border-top:1px solid var(--rule);font-weight:500}
+dl.src dd{margin:0;padding:9px 0;border-top:1px solid var(--rule);color:var(--mid)}
+@media (max-width:620px){
+  dl.src{grid-template-columns:1fr}
+  dl.src dd{border-top:0;padding-top:0;padding-bottom:12px}
+}
+
+/* Full-resolution viewer: the figures are dense, so they must be inspectable. */
+#lb[hidden]{display:none!important}
+#lb{position:fixed;inset:0;z-index:50;background:var(--bg);
+  display:flex;flex-direction:column}
+#lbbar{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));
+  padding-top:calc(10px + env(safe-area-inset-top,0px));
+  border-bottom:1px solid var(--rule)}
+#lbname{font-family:var(--mono);font-size:12px;color:var(--mid);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lbbar button{font-family:var(--mono);font-size:12px;background:none;
+  border:1px solid var(--rule);color:var(--fg);padding:5px 11px;cursor:pointer}
+#lbbar button:hover{background:var(--panel)}
+#lbpane{flex:1;overflow:auto;background:var(--panel);
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+#lbimg{display:block;max-width:none}
+:focus-visible{outline:2px solid var(--loss);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="cover">
+  <button class="shot" data-full="fig/cover.jpg" data-name="Gaza eastern fringe — 18 Mar 2023 and 30 Mar 2024">
+    <img src="fig/cover.jpg" alt="The same 2 km of farmland on Gaza's eastern fringe photographed in March 2023 and March 2024. The field boundaries and tracks survive in both; the crop is gone in the second.">
+    <span class="tag l">18 MAR 2023</span>
+    <span class="tag r">30 MAR 2024</span>
+  </button>
+</div>
+<p class="covercap">The same 2 km of farmland on Gaza&rsquo;s eastern fringe, one year apart.
+  PlanetScope, 3 m, true colour.</p>
+
+<div class="wrap">
+
+<header style="padding-block:28px 36px">
+  <div class="col">
+    <p class="lab">MUSA 5500 &middot; University of Pennsylvania</p>
+    <h1>Measuring the war in Gaza from 3&nbsp;m satellite imagery</h1>
+    <p class="sub">Five PlanetScope images, one per March from 2022 to 2026, on a
+      single grid. Two of them are from before October&nbsp;2023, which is what makes
+      the rest readable.</p>
+    <div class="meta">
+      <div><span class="lab">Sensor</span><span>PlanetScope PSB.SD</span></div>
+      <div><span class="lab">Scenes</span><span>71</span></div>
+      <div><span class="lab">Area</span><span>365 km&sup2;</span></div>
+      <div><span class="lab">Archive ends</span><span>8 Mar 2026</span></div>
+      <div><span class="lab">Deck</span><span><a href="slides/">Presentation &rarr;</a></span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="head">
+    <p class="lab">Finding</p>
+    <h2>Farmland collapsed in 2024 and had largely recovered by 2026</h2>
+    <p class="sub">Share of land whose NDVI fell more than 0.125 below the last
+      pre-war image. At that threshold the data reproduces UNOSAT&rsquo;s published
+      2024 cropland figure of 45.4%.</p>
+  </div>
+
+  <table class="results">
+    <thead>
+      <tr><th>Image</th><th>All land</th><th>Farmland</th><th>Reading</th></tr>
+    </thead>
+    <tbody>
+      <tr class="ctl"><td>28 Mar 2022</td><td class="n">8.5%</td><td class="n">11.8%</td>
+        <td>Two pre-war years. The noise floor.</td></tr>
+      <tr><td>30 Mar 2024</td><td class="n">29.5%</td><td class="n up">45.6%</td>
+        <td>Four times the floor.</td></tr>
+      <tr><td>25 Mar 2025</td><td class="n">22.4%</td><td class="n up">35.0%</td></tr>
+      <tr><td>2 Mar 2026</td><td class="n">13.1%</td><td class="n">15.3%</td>
+        <td>Back to within a few points of the floor.</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <button class="shot" data-full="fig/ndvi.jpg" data-name="NDVI change, 2022–2026">
+      <img src="fig/ndvi.jpg" alt="Four panels of the Gaza Strip showing NDVI change in 2022, 2024, 2025 and 2026 against the March 2023 baseline. Red is vegetation lost, blue gained.">
+    </button>
+    <figcaption><b>Vegetation change against March 2023.</b>
+      The strip is drawn rotated 40&deg; so it fills the frame; a north arrow records the angle.
+      <span class="zoomhint">click to inspect</span></figcaption>
+  </figure>
+
+  <figure>
+    <button class="shot" data-full="fig/gov.jpg" data-name="Farmland loss by governorate">
+      <img src="fig/gov.jpg" alt="Three choropleths of Gaza's governorates for 2024, 2025 and 2026 beside a grouped bar chart comparing each governorate's war years against its pre-war control.">
+    </button>
+    <figcaption><b>Each governorate against its own pre-war floor.</b>
+      Deir Al Balah starts from the quietest baseline in the strip, 8%, reaches 43% in 2024,
+      and is the only governorate still well above its floor in 2026.
+      <span class="zoomhint">click to inspect</span></figcaption>
+  </figure>
+
+  <figure>
+    <button class="shot" data-full="fig/zoom.jpg" data-name="Three worst-hit blocks at 3 m">
+      <img src="fig/zoom.jpg" alt="Three sites in Gaza shown as March 2023 true colour, March 2024 true colour, and NDVI change. Each window is 1.5 km across.">
+    </button>
+    <figcaption><b>The same loss at full resolution.</b>
+      Field boundaries survive while the crop does not: the land was stripped and churned,
+      not built over. <span class="zoomhint">click to inspect</span></figcaption>
+  </figure>
+
+  <p class="note">The white patch in site 3 is not cloud on either date shown. The
+    analysis keeps only pixels valid on all five dates, and 21% of that window is
+    missing on the 2025 image.</p>
+</section>
+
+<section>
+  <div class="head">
+    <p class="lab">Finding</p>
+    <h2>North Gaza, not Khan Yunis, lost the largest share of its buildings</h2>
+    <p class="sub">UNOSAT publishes damage sites, so a governorate with more buildings
+      looks worse. Dividing by 330,140 pre-war OpenStreetMap footprints changes the
+      ranking. 98.3% of the damage sites fall within 10&nbsp;m of a mapped building.</p>
+  </div>
+
+  <table class="results">
+    <thead>
+      <tr><th>Governorate</th><th>Buildings</th><th>Destroyed</th><th>By count</th><th>By rate</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>North Gaza</td><td class="n">54,247</td><td class="n up">49.2%</td><td class="n">2nd</td><td class="n">1st</td></tr>
+      <tr><td>Rafah</td><td class="n">56,494</td><td class="n up">47.1%</td><td class="n">3rd</td><td class="n">2nd</td></tr>
+      <tr><td>Gaza</td><td class="n">69,519</td><td class="n">34.4%</td><td class="n">4th</td><td class="n">3rd</td></tr>
+      <tr><td>Khan Yunis</td><td class="n">93,620</td><td class="n">33.6%</td><td class="n">1st</td><td class="n">4th</td></tr>
+      <tr><td>Deir Al Balah</td><td class="n">56,249</td><td class="n dn">8.9%</td><td class="n">5th</td><td class="n">5th</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <button class="shot" data-full="fig/damage.jpg" data-name="UNOSAT building damage">
+      <img src="fig/damage.jpg" alt="Two density maps of UNOSAT damage sites across Gaza beside a stacked bar chart of damage status by governorate.">
+    </button>
+    <figcaption><b>198,308 assessed sites, latest status to October 2025.</b>
+      Independent of our imagery. <span class="zoomhint">click to inspect</span></figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="head">
+    <p class="lab">Finding</p>
+    <h2>Health facilities are not in the worst ground, but eight hospitals are</h2>
+    <p class="sub">101 OCHA-mapped facilities against destroyed buildings within
+      500&nbsp;m. The median hospital has 26% of its surroundings destroyed, against
+      34.4% strip-wide.</p>
+  </div>
+
+  <figure>
+    <button class="shot" data-full="fig/health.jpg" data-name="Health facilities and damage">
+      <img src="fig/health.jpg" alt="Map of Gaza health facilities over the destroyed-building rate, with median destruction by governorate and the distribution across every facility.">
+    </button>
+    <figcaption><b>Beit Hanoun Hospital has 1,180 of the 1,573 buildings around it destroyed.</b>
+      The layer records where facilities were, not whether any is still open.
+      <span class="zoomhint">click to inspect</span></figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="head">
+    <p class="lab">Method</p>
+    <h2>What makes the numbers readable</h2>
+  </div>
+  <div class="col" style="margin-top:18px;display:flex;flex-direction:column;gap:14px">
+    <p><b>A control, not a baseline.</b> Every result is quoted against the
+      2022&ndash;2023 comparison, which measures two pre-war years against each other.
+      Whatever that reports is what the method says when nothing has happened.</p>
+    <p><b>A share, not a mean.</b> A mean NDVI change averages a flattened orchard
+      with an untouched one and describes neither.</p>
+    <p><b>One grid, all five dates.</b> Only pixels valid on every date are used, so
+      the same ground is compared each year. This costs coverage in any single pair.</p>
+  </div>
+  <p class="note">Imagery over Israel and Palestine stops on 8 March 2026 — a regional
+    restriction, not an account limit. Tel Aviv shows the same cut-off and SkySat stops
+    the same day. No later observation is possible.</p>
+</section>
+
+<section style="border-bottom:0">
+  <div class="head"><p class="lab">Sources</p></div>
+  <dl class="src">
+    <dt>PlanetScope PSB.SD</dt><dd>8-band surface reflectance, 3 m. 71 scenes, nine dates. Education &amp; Research licence.</dd>
+    <dt>UNOSAT CDA</dt><dd>198,308 damage sites, 14 assessment rounds, latest status 11 October 2025.</dd>
+    <dt>UNOSAT &amp; FAO</dt><dd>Gaza cropland damage assessment, April 2024. Defines the farmland extent used here.</dd>
+    <dt>HOT OpenStreetMap</dt><dd>Gaza buildings baseline before 7 October 2023. 330,140 pre-war footprints.</dd>
+    <dt>OCHA oPt</dt><dd>Health facility locations. 28 hospitals, 73 clinics inside the strip.</dd>
+    <dt>geoBoundaries</dt><dd>Governorate boundaries, gbOpen PSE ADM2.</dd>
+  </dl>
+</section>
+
+</div>
+
+<div id="lb" hidden>
+  <div id="lbbar">
+    <span id="lbname"></span>
+    <button type="button" id="lbclose">Close &nbsp;Esc</button>
+  </div>
+  <div id="lbpane"><img id="lbimg" alt=""></div>
+</div>
+
+<script>
+(function(){
+  var lb=document.getElementById('lb'), img=document.getElementById('lbimg'),
+      name=document.getElementById('lbname'), pane=document.getElementById('lbpane'),
+      last=null;
+  function open(btn){
+    last=btn;
+    img.src=btn.dataset.full;
+    img.alt=btn.querySelector('img').alt;
+    name.textContent=btn.dataset.name;
+    lb.hidden=false;
+    document.getElementById('lbclose').focus();
+    requestAnimationFrame(function(){
+      pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)/2;
+    });
+  }
+  function close(){
+    lb.hidden=true; img.removeAttribute('src');
+    if(last) last.focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.shot'),function(b){
+    b.addEventListener('click',function(){open(b);});
+  });
+  document.getElementById('lbclose').addEventListener('click',close);
+  pane.addEventListener('click',function(e){ if(e.target===pane) close(); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape' && !lb.hidden) close();
+  });
+})();
+</script>
+
+</html>

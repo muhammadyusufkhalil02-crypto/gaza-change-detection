@@ -1,0 +1,87 @@
+/*-- scss:defaults --*/
+// Research presentation: the figures carry the argument, type stays out of the way.
+$font-family-sans-serif: "IBM Plex Sans", system-ui, -apple-system, sans-serif !default;
+$font-family-monospace: "IBM Plex Mono", ui-monospace, Menlo, monospace !default;
+
+$body-bg: #fbfbfa !default;
+$body-color: #15150f !default;
+$link-color: #b9302f !default;
+$selection-bg: #e8d9d9 !default;
+
+$presentation-font-size-root: 30px !default;
+$presentation-heading-font: $font-family-sans-serif !default;
+$presentation-heading-color: #15150f !default;
+$presentation-heading-font-weight: 600 !default;
+$presentation-h1-font-size: 1.70em !default;
+$presentation-h2-font-size: 1.18em !default;
+$presentation-h3-font-size: 0.86em !default;
+$presentation-line-height: 1.45 !default;
+
+/*-- scss:rules --*/
+$rule: #d9d9d2;
+$mid: #4a4a43;
+$dim: #86867c;
+$loss: #b9302f;
+$gain: #1f62ad;
+
+.reveal { letter-spacing: -0.005em; }
+.reveal section { text-align: left; }
+.reveal h1, .reveal h2, .reveal h3 { text-align: left; text-wrap: balance; }
+.reveal h2 { letter-spacing: -0.015em; }
+
+// A thin rule under the slide title instead of a coloured band.
+.reveal .slide h2 {
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid $rule;
+  margin-bottom: 0.65em;
+}
+.reveal .quarto-title-block h1.title { border-bottom: 0; }
+
+// Cover runs at full strength, so the title carries its own ground, line by line.
+.reveal .quarto-title-block { text-align: left; }
+.reveal .quarto-title-block h1.title,
+.reveal .quarto-title-block p.subtitle {
+  background: $body-bg;
+  display: table;          // shrink-wraps to the text, still stacks as a block
+  padding: 0.14em 0.4em;
+  margin: 0 0 0.3em;
+  line-height: 1.25;
+}
+.reveal .quarto-title-block p.subtitle {
+  font-size: 0.58em; color: $mid; font-weight: 400;
+}
+.reveal .quarto-title-block { padding-top: 6vh; }
+
+.reveal p { margin: 0 0 0.55em; }
+.reveal .lede { color: $mid; font-size: 0.78em; max-width: 30em; }
+.reveal .lab {
+  font-family: $font-family-monospace; font-size: 0.46em; letter-spacing: 0.11em;
+  text-transform: uppercase; color: $dim; margin-bottom: 0.4em;
+}
+
+// Tables read as results, not as decoration.
+.reveal table { font-size: 0.62em; border-collapse: collapse; margin: 0.4em 0; width: auto; }
+.reveal table th, .reveal table td {
+  border: 0; border-bottom: 1px solid $rule; padding: 0.34em 1.1em 0.34em 0;
+  text-align: left; vertical-align: baseline;
+}
+.reveal table th {
+  font-weight: 500; font-size: 0.78em; letter-spacing: 0.06em;
+  text-transform: uppercase; color: $dim;
+}
+.reveal table td:not(:first-child) { font-family: $font-family-monospace; font-variant-numeric: tabular-nums; }
+.reveal .up { color: $loss; }
+.reveal .dn { color: $gain; }
+.reveal .ctl td { color: $dim; }
+
+.reveal figure { margin: 0; }
+.reveal figcaption { font-size: 0.5em; color: $mid; padding-top: 0.5em; text-align: left; }
+.reveal img { border: 1px solid $rule; background: #f2f2ef; }
+.reveal .plain img { border: 0; background: none; }
+
+.reveal .note {
+  font-size: 0.62em; color: $mid; border-left: 2px solid $rule;
+  padding-left: 0.8em; margin-top: 0.7em;
+}
+.reveal .footer, .reveal .slide-number { font-family: $font-family-monospace; font-size: 0.5em; color: $dim; }
+.reveal .columns { gap: 1.4em; }
