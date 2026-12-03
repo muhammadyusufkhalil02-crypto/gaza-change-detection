@@ -63,7 +63,8 @@ Share of land whose NDVI fell more than 0.125 below the last pre-war image.
 ::: {.note}
 Why 0.125? A pixel's NDVI moves a little every year with rainfall and the planting
 calendar, so a threshold has to sit above that ordinary movement to mean a change in
-land use rather than a change in the weather. :::
+land use rather than a change in the weather.
+:::
 
 ##  {background-image="fig/gov.jpg" background-size="contain" background-position="center"}
 
